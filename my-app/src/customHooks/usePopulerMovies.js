@@ -10,6 +10,7 @@ export const usePopularMovies = () => {
   const getMovies = async function () {
     try {
       const response = await fetch(POPULAR_MOVIES_API+"?language=en-US&page=1", OPTIONSOBJ);
+      if (!response.ok) throw new Error(`TMDB request failed: ${response.status}`);
       const data = await response.json();
       dispatch(addPopularMovies(data));
     } catch (err) {

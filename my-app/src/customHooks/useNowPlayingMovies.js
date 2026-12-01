@@ -12,6 +12,7 @@ export const useNowPlayingMovies = () => {
   const getMovies = async function () {
     try {
       const response = await fetch(NOW_PLAYING_MOVIES_API+"?language=en-US&page=1", OPTIONSOBJ);
+      if (!response.ok) throw new Error(`TMDB request failed: ${response.status}`);
       const data = await response.json();
       dispatch(addNowPlayingMovies(data));
     } catch (err) {

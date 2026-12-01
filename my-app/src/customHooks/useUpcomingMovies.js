@@ -10,6 +10,7 @@ export const useUpcomingMovies = () => {
   const getMovies = async function () {
     try {
       const response = await fetch(UPCOMING_MOVIES_API+"?language=en-US&page=1", OPTIONSOBJ);
+      if (!response.ok) throw new Error(`TMDB request failed: ${response.status}`);
       const data = await response.json();
       dispatch(addUpcomingMovies(data));
     } catch (err) {

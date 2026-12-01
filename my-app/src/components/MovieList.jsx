@@ -30,11 +30,17 @@ const MovieList = ({name,title, movies}) => {
     useEffect(()=>{
       const fetchMore = async ()=>{
         setLoading(true); 
-        const response = await fetch(`${MovieApiList[name].link}?language=en-US&page=${page}`, OPTIONSOBJ);
-        const moreData = await response.json();
-        setHasMorePage(page < Math.floor(moreData.total_pages/20));
-        dispatch(MovieApiList[name].action(moreData));
-        setLoading(false);
+        try {
+          const response = await fetch(`${MovieApiList[name].link}?language=en-US&page=${page}`, OPTIONSOBJ);
+          if (!response.ok) throw new Error(`TMDB request failed: ${response.status}`);
+          const moreData = await response.json();
+          setHasMorePage(page < Math.floor(moreData.total_pages/20));
+          dispatch(MovieApiList[name].action(moreData));
+        } catch (err) {
+          console.log(err.message);
+        } finally {
+          setLoading(false);
+        }
       }
 
      !oneTimePause.current && fetchMore();
